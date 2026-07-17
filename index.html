@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Caderno da Chácara</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Chácara">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#EAF0DF">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAGbElEQVR4nO3dPZYTOxRFYbkXA3DkuB32mIgYBzHjIGJMhBB3xAx4wcNQXV1/qlJJ5x7tL3tvLbfdpe1rURaLSxLx+uvH79avAfvdrvdL69eQUkrNXgQBe2sVeNUnJeI+1Yz79CciYgydHfdpP5yQseSssIv/UEJGjtJhP5X8YcSMXKWbKfLuIGSUUGJaH57QxIxSSrR0KGhiRmlHm9o14gkZNezZgmRPaGJGLXtaywqamFFbbnObgyZmtJLTXtH70EBrm4JmOqO1rQ2uBk3MULGlxcWgiRlq1ppkDw0rs0EznaFqqc3JoIkZ6uYaZcsBK++CZjojiqlWmdCw8iZopjOiGTfLhIYVgoaVv0Gz3UBUw3aZ0LBC0LDylBLbDcT3aJgJDSsfWr8AN58+f8x+zNcv3054JX26pMSWY4894eYi9Dy36/1yIebtakQ8h7i3IegVLSOeQ9zzCHrG3pCfX27Zj/n5/XXXcxH2ewQ9khPynni3yomcsP8h6D+2hHxmwGu2BE7YBC0f8hhhL+s26LWQS0Y8jrDUz16Lu8ewu/ymcCnm55eb1EResvZaFe/QnK2rCb0W8lnOmtBrzzPUy7TuZkK3irkmpnUnQc8tZqTtxVZLv1MPUdsHvRSzs16jtt1DK4Vcaw+99fkfHPfVlhNaKWYFPU1ru6CJeVovUVsFTczLeojaJmhi3sY9aougiTmPc9S2f6dwS8zDP/07xJ/z+zy/3Hafw1YWfkJPTRWHOGuYuk7Rp3TooIn5OLeowwZNzOU4RR0yaGIuzyXqkEGPEXMZDtcxXNDjqeGwCErG1zPalA4VdLSL6yLSdQ8T9Bn75uHjo9+TLXlPPfJ+OkzQY2w1zhX1+oYIOsp0cBdhHUIEPRZ1ekQT8TrLB81djbai3fWQDlr94vVKeV2kgx5jOrcR6brLBq08BaC7PrJBj0WaEo6iXH/JoFXf/XhLcZ0kgx6LMh3cRVgHuaAV3/WYp7ZeckGPRZgKPVFfD6mg1d7t2EZp3aSCHqsxDRxO3NX+2+vKU1o6aCCXTNCc2YhF9YyHTNBACRJBq7y7cYzCOkoEPcZ2IwbFdZIMGtiredAKH1Mop/V6Ng96TPFjDPPU1ksuaOAIgoaVpkHzZYoHpS9ZmNCwQtCwQtCw0ixopf1z5COkKv/wkco+mgkNKwQNKwQNK02Cbv19P+posc4SE5ovVDworKNE0EApBA0rBA0rBA0rBA0rBA0r1YNWOsOB8lqf6WBCwwpB/xHxxJ3KSTslBA0rBA0rBA0rBA0rBA0rBA0rBA0rBA0rBA0rBA0rBA0rBA0rBA0rBA0rBD0Q6QgpR0enETSsVA/665dvb/5bfRIiz3g9x+t9NiY0rBA0rBA0rBA0rBA0rBA0rEgEza07Dwrr2CTo2vcm0UaLdZaY0EApBA0rBA0rzYJWPdMR4cSd4km71mc4HpjQsELQsELQsNI0aNV9NPKo7J9TYkLDDEHDilzQbDtiUVuv5kFzrsNL6/VsHjRQkmTQah9jmKa4ThJBt/6YQhkK6ygRNFCKTNB8yRKL0pcpQ0+36/3S+kUAJdyu94vMhJ7SakorHyFVODqqdk2GpIJW+dhCHqV1kwp6ivI06JH6ejyl9P/eo/ULeVB6t2Odyno9Gpaf0CnpT4VeRFgHyaBV3vVYprhOf4NW2nZMiTAdnClf/2G7khM6Jc13P/5RXR/ZoKcoTwlnka77m6DVth2qU6B3SusyblZ+QnPGoy3VMxtz3gWtNqWnEHUd6td5qlX5CZ2S/lToRYR1mAyaKQ316zvX6OyEVot6ajqcedEVT9zVOmk39fsqTeelNkNsOR6ULmpPIl33xaDVpnRK3PU4m/pdjbUmVye0YtRjRF2G+nXc0uKmLYda1LX30z2IvG8eCrWHHiLqctRjzrE5aLUpnRJRlxAh5pz2siY0UXtxizmllD7seYLXXz9+5z6utp/fXw/fq1X5B3keSr6eCG/6PQN01x76dr1flKb13FSJsGgtzF0Xlel8pK9Dfygk6ngixHzk8YfvchB1HO4xp1Totp3SFoSopynHXLKfovehiVqTeswlf95pAarcCfn0+ePk/695B2McVK3n7inkh9O+KVTZhvQ6rVVjPruLqsG1nNpzkzolvfvNRyy9UVvFXHOwNZugLeJ2j1op5lafzs23BA81A3cLWyFkhe1lSin9B1SrxVVK2pq6AAAAAElFTkSuQmCC">
+<style>
+  :root{
+    --paper:#F6F1E7; --paper-line:#E3D9C3; --ink:#21283B; --ink-soft:#6B7086;
+    --accent:#5B7A3A; --accent-soft:#EAF0DF; --accent-dark:#4B6B3A;
+    --gold:#B68A35; --blue:#3D6B8C; --danger:#A13A2E; --danger-soft:#FCEBE8;
+    --card:#FFFFFF; --input-line:#D9CFB8; --input-bg:#FCFAF5;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;-webkit-tap-highlight-color:transparent;}
+  #app{display:flex;flex-direction:column;min-height:100vh;}
+  h1,h2,h3{font-family:Georgia,'Iowan Old Style',serif;margin:0;}
+  h2{font-size:16px;}
+  h3.section-title{font-size:15px;color:var(--ink-soft);margin:16px 0 10px;}
+  p{margin:0;}
+  .mono{font-family:ui-monospace,Menlo,monospace;}
+  .strong{font-weight:600;}
+  .meta{font-size:12px;color:var(--ink-soft);}
+  .empty{font-size:13.5px;color:#8A8F9E;}
+  header{padding:calc(16px + env(safe-area-inset-top)) 16px 12px;border-bottom:1px solid var(--paper-line);display:flex;align-items:center;gap:12px;background:var(--paper);}
+  .logo{width:44px;height:44px;border-radius:50%;border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;flex-shrink:0;background:var(--accent-soft);}
+  header h1{font-size:19px;}
+  .subtitle{margin:2px 0 0;font-size:12px;color:var(--ink-soft);}
+  #banners .banner{font-size:12.5px;padding:7px 16px;}
+  .banner.err{background:var(--danger-soft);color:var(--danger);}
+  .banner.warn{background:#FBF3DE;color:#8A6A1F;}
+  .banner.ok{background:var(--accent-soft);color:var(--accent-dark);}
+  main{flex:1;overflow-y:auto;padding:14px 14px calc(86px + env(safe-area-inset-bottom));}
+  nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--paper-line);display:flex;padding-bottom:env(safe-area-inset-bottom);}
+  .navbtn{flex:1;border:none;background:none;padding:9px 2px 7px;display:flex;flex-direction:column;align-items:center;gap:2px;color:#8A8F9E;border-top:2px solid transparent;margin-top:-1px;font-size:10.5px;font-family:inherit;}
+  .navbtn.active{color:var(--accent);border-top-color:var(--accent);font-weight:600;}
+  .card{background:var(--card);border:1px solid var(--paper-line);border-radius:10px;padding:13px;}
+  .field{margin-bottom:11px;}
+  .field label{display:block;font-size:12.5px;color:var(--ink-soft);margin-bottom:4px;}
+  input,select,textarea{width:100%;padding:9px 10px;border-radius:8px;border:1px solid var(--input-line);font-size:15px;background:var(--input-bg);color:var(--ink);font-family:inherit;}
+  input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px;}
+  button{cursor:pointer;font-family:inherit;background:none;border:none;color:inherit;}
+  .btn-primary{width:100%;padding:11px;border-radius:8px;border:none;background:var(--ink);color:#fff;font-size:15px;font-weight:600;}
+  .btn-primary:disabled{background:var(--input-line);}
+  .btn-secondary{padding:10px 12px;border-radius:8px;border:1px solid var(--input-line);background:#fff;color:var(--ink);font-size:13.5px;}
+  .btn-scan{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent-dark);font-size:12.5px;padding:7px 11px;border-radius:7px;font-weight:600;}
+  .btn-scan:disabled{opacity:0.6;}
+  .btn-dashed{display:inline-flex;align-items:center;gap:5px;border:1px dashed var(--gold);color:var(--gold);font-size:13px;padding:7px 10px;border-radius:7px;margin-top:2px;}
+  .btn-icon{color:#B7BCC9;padding:4px;}
+  .btn-icon-confirm{background:var(--accent);color:#fff;border-radius:6px;padding:5px 8px;}
+  .btn-icon-cancel{border:1px solid var(--input-line);border-radius:6px;padding:5px 8px;}
+  .btn-remove-review{border:1px solid var(--danger);color:var(--danger);font-size:12.5px;padding:6px 10px;border-radius:7px;margin-top:4px;}
+  .scan-msg{font-size:12.5px;padding:8px 10px;border-radius:7px;margin:10px 0;}
+  .scan-msg.ok{background:var(--accent-soft);color:var(--accent-dark);}
+  .scan-msg.err{background:var(--danger-soft);color:var(--danger);word-break:break-word;}
+  .chips{display:flex;gap:7px;overflow-x:auto;padding:2px 0 10px;-webkit-overflow-scrolling:touch;}
+  .chip{flex-shrink:0;padding:7px 13px;border-radius:20px;border:1px solid var(--input-line);background:#fff;font-size:13px;color:var(--ink-soft);}
+  .chip.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600;}
+  .summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px;}
+  .summary-label{color:#8A8F9E;font-size:11px;margin-bottom:5px;}
+  .summary-value{font-family:ui-monospace,Menlo,monospace;font-size:18px;font-weight:700;}
+  .row-between{display:flex;justify-content:space-between;font-size:13px;margin-bottom:9px;gap:8px;}
+  .progress-track{height:8px;background:#EFE8D6;border-radius:4px;overflow:hidden;margin-bottom:9px;}
+  .progress-fill{height:100%;background:var(--accent);}
+  .sale-group{border:1px solid var(--paper-line);border-radius:8px;padding:8px;margin-bottom:8px;}
+  .sale-line{display:flex;gap:7px;align-items:center;margin-bottom:6px;}
+  .review-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+  .pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:10px;}
+  .pill.ok{background:var(--accent-soft);color:var(--accent-dark);}
+  .pill.pend{background:var(--danger-soft);color:var(--danger);}
+  .spin{animation:spin 1s linear infinite;display:inline-block;}
+  @keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div id="app"><div style="min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;">Abrindo o caderno…</div></div>
+<script>
+// ============ CONFIG ============
+var CFG_KEY = 'chacara-config';
+var cfg = { su: '', sk: '', ak: '', author: '' };
+try { var c0 = localStorage.getItem(CFG_KEY); if (c0) cfg = Object.assign(cfg, JSON.parse(c0)); } catch(e){}
+// adopt config from share link (#cfg=...)
+try {
+  if (location.hash.indexOf('#cfg=') === 0) {
+    var shared = JSON.parse(atob(location.hash.slice(5)));
+    if (shared.su && shared.sk) { cfg.su = shared.su; cfg.sk = shared.sk; if (shared.ak) cfg.ak = shared.ak; saveCfg(); history.replaceState(null,'',location.pathname + location.search); }
+  }
+} catch(e){}
+function saveCfg(){ try { localStorage.setItem(CFG_KEY, JSON.stringify(cfg)); } catch(e){} }
+function configured(){ return !!(cfg.su && cfg.sk); }
+function aiConfigured(){ return !!cfg.ak; }
+
+// ============ SUPABASE REST + OFFLINE QUEUE ============
+var QUEUE_KEY = 'chacara-queue';
+var queue = [];
+try { var q0 = localStorage.getItem(QUEUE_KEY); if (q0) queue = JSON.parse(q0); } catch(e){}
+function saveQueue(){ try { localStorage.setItem(QUEUE_KEY, JSON.stringify(queue)); } catch(e){} updateBanners(); }
+function sbHeaders(){ return { 'apikey': cfg.sk, 'Authorization': 'Bearer ' + cfg.sk, 'Content-Type': 'application/json', 'Prefer': 'resolution=merge-duplicates' }; }
+function sbFetch(method, path, body){
+  return fetch(cfg.su.replace(/\/$/,'') + '/rest/v1/' + path, {
+    method: method, headers: sbHeaders(), body: body ? JSON.stringify(body) : undefined
+  }).then(function(r){
+    if (!r.ok) return r.text().then(function(t){ throw new Error('HTTP ' + r.status + ': ' + t.slice(0,200)); });
+    return r.status === 204 ? null : r.json().catch(function(){ return null; });
+  });
+}
+function sbWrite(method, path, body){
+  if (!configured()) return Promise.reject(new Error('Sistema não configurado — vá em Ajustes.'));
+  return sbFetch(method, path, body).catch(function(err){
+    if (err instanceof TypeError || /Failed to fetch|NetworkError|Load failed/i.test(err.message)) {
+      queue.push({ method: method, path: path, body: body }); saveQueue();
+      return { queued: true };
+    }
+    throw err;
+  });
+}
+function flushQueue(){
+  if (!queue.length || !configured()) return Promise.resolve();
+  var op = queue[0];
+  return sbFetch(op.method, op.path, op.body).then(function(){
+    queue.shift(); saveQueue(); return flushQueue();
+  }).catch(function(err){
+    if (!(err instanceof TypeError) && !/Failed to fetch|NetworkError|Load failed/i.test(err.message)) { queue.shift(); saveQueue(); }
+  });
+}
+window.addEventListener('online', function(){ flushQueue().then(loadAll); });
+setInterval(function(){ flushQueue(); }, 45000);
+setInterval(function(){ if (configured() && !document.hidden) loadAll(true); }, 60000);
+document.addEventListener('visibilitychange', function(){ if (!document.hidden && configured()) { flushQueue().then(function(){ loadAll(true); }); } });
+
+// ============ STATE ============
+var state = {
+  loaded: false, loadError: '',
+  cultures: [], entries: [], expenses: [], settlements: [], clients: [],
+  view: 'registrar', culture: '', granularity: 'month',
+  scanning: false, scanMsg: '', scanErr: false,
+  reviewEntries: null, reviewSettlements: null,
+  ajustesMsg: ''
+};
+var MONTHS = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+var EXPENSE_CATEGORIES = ['Semente/Muda','Aração da terra','Adubo','Veneno/Defensivo','Irrigação','Energia','Mão de obra','Armação/Estrutura','Manutenção','Transporte','Outros'];
+var DEFAULT_CULTURES = [
+  { name: 'Chuchu', pct_arnaldo: 60, pct_gustavo: 40 },
+  { name: 'Brócolis', pct_arnaldo: 60, pct_gustavo: 40 },
+  { name: 'Mandioca', pct_arnaldo: 60, pct_gustavo: 40 },
+  { name: 'Repolho', pct_arnaldo: 60, pct_gustavo: 40 },
+  { name: 'Vagem', pct_arnaldo: 60, pct_gustavo: 40 },
+  { name: 'Quiabo', pct_arnaldo: 60, pct_gustavo: 40 }
+];
+
+// ============ HELPERS ============
+function uid(){ return (crypto.randomUUID ? crypto.randomUUID() : Date.now() + '-' + Math.random().toString(36).slice(2)); }
+function todayISO(){ var d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset()*60000).toISOString().slice(0,10); }
+function formatBRL(n){ return new Intl.NumberFormat('pt-BR', { style:'currency', currency:'BRL' }).format(n || 0); }
+function formatDateBR(iso){ if (!iso) return ''; var p = String(iso).slice(0,10).split('-'); return p[2] + '/' + p[1] + '/' + p[0]; }
+function escapeHtml(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(m){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m]; }); }
+function escAttr(s){ return escapeHtml(s).replace(/\n/g,' '); }
+function fileToBase64(file){ return new Promise(function(res, rej){ var r = new FileReader(); r.onload = function(){ res(r.result.split(',')[1]); }; r.onerror = function(){ rej(new Error('Falha ao ler o arquivo')); }; r.readAsDataURL(file); }); }
+function cultureById(id){ for (var i=0;i<state.cultures.length;i++) if (state.cultures[i].id === id) return state.cultures[i]; return null; }
+function cultureName(id){ var c = cultureById(id); return c ? c.name : '?'; }
+function groupKey(d, g){
+  d = String(d).slice(0,10);
+  if (g === 'day') return d;
+  if (g === 'week'){ var dt = new Date(d+'T00:00:00'); var t = new Date(dt.valueOf()); var n = (dt.getDay()+6)%7; t.setDate(t.getDate()-n+3); var ft = t.valueOf(); t.setMonth(0,1); if (t.getDay()!==4) t.setMonth(0,1+((4-t.getDay())+7)%7); var w = 1+Math.round((ft-t.valueOf())/(7*24*3600*1000)); return new Date(ft).getFullYear()+'-S'+String(w).padStart(2,'0'); }
+  if (g === 'month') return d.slice(0,7);
+  return d.slice(0,4);
+}
+function groupLabel(k, g){
+  if (g === 'day'){ var p = k.split('-'); return p[2]+'/'+p[1]; }
+  if (g === 'week'){ var q = k.split('-'); return q[1]+'/'+q[0].slice(2); }
+  if (g === 'month'){ var m = k.split('-'); return MONTHS[parseInt(m[1],10)-1]+'/'+m[0].slice(2); }
+  return k;
+}
+function entryTotals(e){
+  var sold = 0, rev = 0;
+  (e.sales||[]).forEach(function(s){ sold += Number(s.qty)||0; rev += (Number(s.qty)||0)*(Number(s.price)||0); });
+  return { sold: sold, revenue: rev };
+}
+
+// ============ LOAD ============
+function loadAll(silent){
+  if (!configured()){ state.loaded = true; state.view = 'ajustes'; render(); return Promise.resolve(); }
+  return Promise.all([
+    sbFetch('GET','cultures?select=*&order=name'),
+    sbFetch('GET','entries?select=*&order=date'),
+    sbFetch('GET','expenses?select=*&order=date'),
+    sbFetch('GET','settlements?select=*&order=date'),
+    sbFetch('GET','clients?select=*&order=name')
+  ]).then(function(res){
+    state.cultures = res[0]||[]; state.entries = res[1]||[]; state.expenses = res[2]||[]; state.settlements = res[3]||[]; state.clients = res[4]||[];
+    state.loadError = '';
+    if (state.cultures.length === 0) return seedCultures();
+  }).then(function(){
+    if (!state.culture && state.cultures.length) state.culture = state.cultures[0].id;
+    state.loaded = true;
+    render();
+  }).catch(function(err){
+    state.loaded = true;
+    state.loadError = 'Erro ao conectar: ' + err.message;
+    if (!silent) state.view = 'ajustes';
+    render();
+  });
+}
+function seedCultures(){
+  var rows = DEFAULT_CULTURES.map(function(c){ return { id: uid(), name: c.name, pct_arnaldo: c.pct_arnaldo, pct_gustavo: c.pct_gustavo, active: true }; });
+  return sbFetch('POST','cultures', rows).then(function(){ state.cultures = rows; });
+}
+
+// ============ AI (user's Anthropic key) ============
+function aiCall(contentArr){
+  if (!aiConfigured()) return Promise.reject(new Error('Chave de IA não configurada — vá em Ajustes e cole sua chave da Anthropic.'));
+  return fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: { 'x-api-key': cfg.ak, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true', 'content-type': 'application/json' },
+    body: JSON.stringify({ model: 'claude-sonnet-4-6', max_tokens: 2000, messages: [{ role: 'user', content: contentArr }] })
+  }).then(function(r){
+    if (!r.ok) return r.text().then(function(t){ throw new Error('IA HTTP ' + r.status + ': ' + t.slice(0,200)); });
+    return r.json();
+  }).then(function(data){
+    var text = (data.content||[]).map(function(b){ return b.text||''; }).join('');
+    return JSON.parse(text.replace(/```json|```/g,'').trim());
+  });
+}
+function scanPromptEntries(cName){
+  return 'Esta imagem (ou o texto abaixo) descreve producao e venda de caixas de ' + cName + ' numa chacara, podendo conter varios dias. Linhas riscadas e substituidas: use apenas o valor corrigido. Ignore somas totais e anotacoes de despesas (veneno, adubo etc). Responda APENAS com JSON array valido, sem markdown: [{"date":"AAAA-MM-DD ou null","produced":numero ou null,"sales":[{"qty":numero,"price":numero,"client":"nome ou null","received":true/false/null}]}]. Hoje e ' + todayISO() + ' (para "hoje"/"ontem"). Ano ausente: assuma ' + (new Date().getFullYear()) + '. Valor ilegivel: use null, nao adivinhe.';
+}
+function scanPromptSettlements(cName){
+  return 'Esta imagem (ou o texto abaixo) descreve repasses (acertos) de dinheiro do vendedor para o dono, referentes a ' + cName + '. Responda APENAS com JSON array valido, sem markdown: [{"date":"AAAA-MM-DD ou null","amount":numero,"note":"texto curto ou null"}]. Hoje e ' + todayISO() + '. Ano ausente: assuma ' + (new Date().getFullYear()) + '. Valor ilegivel: null.';
+}
+var COUNT_PROMPT = 'Esta foto mostra caixas de verduras/legumes empilhadas. Conte as caixas visiveis, mesmo parcialmente sobrepostas. Responda APENAS com JSON valido: {"count":numero,"certeza":"alta"|"media"|"baixa"}.';
+
+// ============ RENDER ROOT ============
+function chuchuLogo(){ return '<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 2.3C8.3 2.3 5.7 6.1 5.7 10.8C5.7 15.9 8.6 20.6 12 22C15.4 20.6 18.3 15.9 18.3 10.8C18.3 6.1 15.7 2.3 12 2.3Z" fill="#6B9450" stroke="#4B6B3A" stroke-width="1"/><path d="M12 3.3V21.2" stroke="#4B6B3A" stroke-width="1" opacity="0.5"/></svg>'; }
+var IC = {
+  box:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg>',
+  trend:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 17 9 11 13 15 21 6"/><polyline points="14 6 21 6 21 13"/></svg>',
+  coin:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.5 0-2.5 1-2.5 2s1 1.7 2.5 2 2.5 1 2.5 2-1 2-2.5 2c-1 0-2-.5-2.5-1.5"/></svg>',
+  wallet:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 7H5a2 2 0 00-2 2v9a2 2 0 002 2h16v-6"/><path d="M21 7V5a2 2 0 00-2-2H5"/><circle cx="17" cy="14" r="1"/></svg>',
+  gear:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>',
+  cam:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>',
+  trash:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 011-1h4a1 1 0 011 1v2"/></svg>',
+  check:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>',
+  x:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
+  plus:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>',
+  spin:'<span class="spin">◌</span>'
+};
+function render(){
+  var root = document.getElementById('app');
+  var banners = '';
+  if (!configured()) banners += '<div class="banner warn">Sistema ainda não configurado — vá em Ajustes.</div>';
+  if (state.loadError) banners += '<div class="banner err">' + escapeHtml(state.loadError) + '</div>';
+  if (queue.length) banners += '<div class="banner warn">' + queue.length + ' registro(s) aguardando internet pra sincronizar…</div>';
+  root.innerHTML =
+    '<header><div class="logo">' + chuchuLogo() + '</div><div><h1>Caderno da Chácara</h1><p class="subtitle">' + (cfg.author ? 'Usando como: ' + escapeHtml(cfg.author) : 'Produção, vendas, despesas e acertos') + '</p></div></header>' +
+    '<div id="banners">' + banners + '</div>' +
+    '<main id="main"></main>' +
+    '<nav>' +
+      navBtn('registrar','Registrar',IC.box) + navBtn('painel','Painel',IC.trend) +
+      navBtn('despesas','Despesas',IC.coin) + navBtn('acertos','Acertos',IC.wallet) + navBtn('ajustes','Ajustes',IC.gear) +
+    '</nav>';
+  renderMain();
+}
+function navBtn(v,label,ic){ return '<button class="navbtn ' + (state.view===v?'active':'') + '" data-action="view" data-view="' + v + '">' + ic + '<span>' + label + '</span></button>'; }
+function updateBanners(){ if (state.loaded) render(); }
+function renderMain(){
+  var m = document.getElementById('main');
+  if (!state.loaded){ m.innerHTML = '<p class="empty">Carregando…</p>'; return; }
+  if (state.view === 'registrar') m.innerHTML = vRegistrar();
+  else if (state.view === 'painel') m.innerHTML = vPainel();
+  else if (state.view === 'despesas') m.innerHTML = vDespesas();
+  else if (state.view === 'acertos') m.innerHTML = vAcertos();
+  else m.innerHTML = vAjustes();
+}
+function cultureChips(includeAll){
+  var h = '<div class="chips">';
+  if (includeAll) h += '<button class="chip ' + (state.culture==='all'?'active':'') + '" data-action="culture" data-id="all">Todas</button>';
+  state.cultures.forEach(function(c){
+    h += '<button class="chip ' + (state.culture===c.id?'active':'') + '" data-action="culture" data-id="' + c.id + '">' + escapeHtml(c.name) + '</button>';
+  });
+  return h + '</div>';
+}
+function clientsDatalist(){
+  return '<datalist id="dl-clients">' + state.clients.map(function(c){ return '<option value="' + escAttr(c.name) + '">'; }).join('') + '</datalist>';
+}
+
+// ============ REGISTRAR ============
+function saleGroupHTML(id){
+  return '<div class="sale-group" data-row-id="' + id + '">' +
+    '<div class="sale-line"><input type="number" min="0" inputmode="numeric" class="s-qty" placeholder="Qtd"><span style="color:#8A8F9E;">×</span><input type="number" min="0" step="0.01" inputmode="decimal" class="s-price" placeholder="Preço R$"><button class="btn-icon" data-action="rm-sale" data-row-id="' + id + '" type="button" style="color:var(--accent);">' + IC.x + '</button></div>' +
+    '<div class="sale-line" style="margin-bottom:0;"><input type="text" class="s-client" list="dl-clients" placeholder="Cliente (Ceasa, feira, Ronaldo…)"><label style="display:flex;align-items:center;gap:4px;font-size:12px;color:var(--ink-soft);white-space:nowrap;"><input type="checkbox" class="s-received" style="width:auto;">Recebido</label></div>' +
+  '</div>';
+}
+function vRegistrar(){
+  if (state.reviewEntries) return vReviewEntries();
+  if (!state.cultures.length) return '<p class="empty">Configure o sistema em Ajustes primeiro.</p>';
+  if (state.culture === 'all') state.culture = state.cultures[0].id;
+  var c = cultureById(state.culture) || state.cultures[0];
+  var ents = state.entries.filter(function(e){ return e.culture_id === c.id; }).slice().sort(function(a,b){ return String(b.date).localeCompare(String(a.date)); });
+  var hist = ents.length === 0 ? '<p class="empty">Nenhum registro ainda pra ' + escapeHtml(c.name) + '.</p>' : ents.map(function(e){
+    var t = entryTotals(e);
+    var lines = (e.sales||[]).map(function(s, i){
+      return '<div class="meta" style="margin-top:3px;">' + (Number(s.qty)||0) + ' cx × ' + formatBRL(s.price) + (s.client ? ' — ' + escapeHtml(s.client) : '') + ' ' +
+        '<button class="pill ' + (s.received?'ok':'pend') + '" data-action="toggle-received" data-entry="' + e.id + '" data-idx="' + i + '">' + (s.received?'recebido':'pendente') + '</button></div>';
+    }).join('');
+    return '<div class="card e-card" data-eid="' + e.id + '" style="margin-bottom:9px;">' +
+      '<div style="display:flex;justify-content:space-between;align-items:flex-start;"><div>' +
+      '<span class="mono strong">' + formatDateBR(e.date) + '</span>' + (e.author ? ' <span class="meta">· ' + escapeHtml(e.author) + '</span>' : '') +
+      '<div class="meta" style="margin-top:3px;">Produzidas <b>' + (e.produced||0) + '</b> · Vendidas <b>' + t.sold + '</b> · ' + formatBRL(t.revenue) + '</div>' + lines +
+      '</div><div class="e-act"><button class="btn-icon" data-action="del-entry" data-id="' + e.id + '">' + IC.trash + '</button></div></div></div>';
+  }).join('');
+  return cultureChips(false) + clientsDatalist() +
+    '<div class="card" style="margin-bottom:16px;">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">' +
+        '<h2>Registro — ' + escapeHtml(c.name) + '</h2>' +
+        '<button class="btn-scan" data-action="scan-entries"' + (state.scanning?' disabled':'') + '>' + (state.scanning ? IC.spin + ' Lendo…' : IC.cam + ' Escanear anotação') + '</button>' +
+        '<input type="file" id="f-scan-entries" accept="image/*" style="display:none">' +
+      '</div>' +
+      (state.scanMsg ? '<div class="scan-msg ' + (state.scanErr?'err':'ok') + '">' + escapeHtml(state.scanMsg) + '</div>' : '') +
+      '<div class="field"><label>Data</label><input type="date" id="in-date" value="' + todayISO() + '"></div>' +
+      '<div class="field"><label>Caixas produzidas</label><div style="display:flex;gap:7px;"><input type="number" min="0" inputmode="numeric" id="in-produced" placeholder="Ex: 20" style="flex:1;"><button class="btn-scan" id="btn-count" data-action="count-boxes" type="button">' + IC.cam + '</button><input type="file" id="f-count" accept="image/*" style="display:none"></div><div id="count-bar"></div></div>' +
+      '<label style="display:block;font-size:12.5px;color:var(--ink-soft);margin-bottom:5px;">Vendas (qtd × preço, cliente, recebido)</label>' +
+      '<div id="sales-rows">' + saleGroupHTML(uid()) + '</div>' +
+      '<button class="btn-dashed" data-action="add-sale" type="button">' + IC.plus + ' Lote a outro preço</button>' +
+      '<div class="meta" style="margin:12px 0;">Vendidas: <b id="pv-sold">0</b> · Receita: <b id="pv-rev">' + formatBRL(0) + '</b></div>' +
+      '<button class="btn-primary" data-action="save-entry">Salvar registro</button>' +
+      '<div class="field" style="margin-top:14px;padding-top:12px;border-top:1px dashed var(--paper-line);">' +
+        '<label>Ou fale/descreva (toque no microfone do teclado)</label>' +
+        '<textarea id="in-natural" rows="2" placeholder="Ex: Hoje colhi 20 caixas de ' + escAttr(c.name.toLowerCase()) + ', vendi 10 a 40 pro Ronaldo, recebi, e 10 a 50 na feira, não recebi"></textarea>' +
+        '<button class="btn-scan" data-action="parse-natural" style="margin-top:7px;"' + (state.scanning?' disabled':'') + '>' + (state.scanning ? IC.spin + ' Interpretando…' : 'Interpretar texto') + '</button>' +
+      '</div>' +
+    '</div>' +
+    '<h3 class="section-title">Histórico — ' + escapeHtml(c.name) + '</h3>' + hist;
+}
+function vReviewEntries(){
+  var rows = (state.reviewEntries||[]).map(function(it){
+    return '<div class="card rv-item" data-rid="' + it.id + '" style="margin-bottom:9px;">' +
+      '<div class="review-grid"><div class="field"><label>Data</label><input type="date" data-f="date" value="' + it.date + '"></div><div class="field"><label>Produzidas</label><input type="number" min="0" data-f="produced" value="' + it.produced + '"></div></div>' +
+      '<div class="review-grid"><div class="field"><label>Vendidas</label><input type="number" min="0" data-f="qty" value="' + it.qty + '"></div><div class="field"><label>Preço R$</label><input type="number" min="0" step="0.01" data-f="price" value="' + it.price + '"></div></div>' +
+      '<div class="review-grid"><div class="field"><label>Cliente</label><input type="text" data-f="client" list="dl-clients" value="' + escAttr(it.client||'') + '"></div><div class="field"><label>Recebido?</label><select data-f="received"><option value="false"' + (!it.received?' selected':'') + '>Não</option><option value="true"' + (it.received?' selected':'') + '>Sim</option></select></div></div>' +
+      '<button class="btn-remove-review" data-action="rm-review" data-rid="' + it.id + '">' + IC.x + ' Remover este</button></div>';
+  }).join('');
+  return clientsDatalist() + '<div class="card" style="margin-bottom:12px;"><h2>Conferir antes de importar</h2><p class="meta" style="margin-top:5px;">' + escapeHtml(state.scanMsg||'') + '</p></div>' +
+    (rows || '<p class="empty">Nada pra importar.</p>') +
+    '<div style="display:flex;gap:9px;margin-top:6px;"><button class="btn-secondary" data-action="cancel-review" style="flex:1;">Cancelar</button><button class="btn-primary" data-action="import-entries" style="flex:2;">Importar tudo</button></div>';
+}
+function collectSales(){
+  var out = [];
+  document.querySelectorAll('#sales-rows .sale-group').forEach(function(g){
+    var qty = Number(g.querySelector('.s-qty').value)||0;
+    if (qty > 0) out.push({ qty: qty, price: Number(g.querySelector('.s-price').value)||0, client: (g.querySelector('.s-client').value||'').trim(), received: g.querySelector('.s-received').checked });
+  });
+  return out;
+}
+function updatePreview(){
+  var sold=0, rev=0;
+  document.querySelectorAll('#sales-rows .sale-group').forEach(function(g){
+    var q = Number(g.querySelector('.s-qty').value)||0, p = Number(g.querySelector('.s-price').value)||0;
+    sold += q; rev += q*p;
+  });
+  var a = document.getElementById('pv-sold'); if (a) a.textContent = sold;
+  var b = document.getElementById('pv-rev'); if (b) b.textContent = formatBRL(rev);
+}
+function ensureClients(names){
+  var newOnes = [];
+  names.forEach(function(n){
+    n = (n||'').trim(); if (!n) return;
+    var exists = state.clients.some(function(c){ return c.name.toLowerCase() === n.toLowerCase(); });
+    if (!exists && !newOnes.some(function(x){ return x.name.toLowerCase() === n.toLowerCase(); })) newOnes.push({ id: uid(), name: n });
+  });
+  if (!newOnes.length) return Promise.resolve();
+  state.clients = state.clients.concat(newOnes);
+  return sbWrite('POST','clients', newOnes);
+}
+function saveEntry(){
+  var date = document.getElementById('in-date').value;
+  var produced = document.getElementById('in-produced').value;
+  if (!date || produced === '') { alert('Preencha a data e as caixas produzidas.'); return; }
+  var sales = collectSales();
+  var row = { id: uid(), culture_id: state.culture, date: date, produced: Number(produced), sales: sales, author: cfg.author || null };
+  state.entries.push(row);
+  ensureClients(sales.map(function(s){ return s.client; }))
+    .then(function(){ return sbWrite('POST','entries', row); })
+    .then(function(){ state.scanMsg=''; render(); })
+    .catch(function(err){ state.loadError = 'Erro ao salvar: ' + err.message; render(); });
+}
+function importEntries(){
+  var rows = [];
+  var clientNames = [];
+  document.querySelectorAll('.rv-item').forEach(function(b){
+    var qty = Number(b.querySelector('[data-f="qty"]').value)||0;
+    var client = (b.querySelector('[data-f="client"]').value||'').trim();
+    clientNames.push(client);
+    rows.push({
+      id: uid(), culture_id: state.culture,
+      date: b.querySelector('[data-f="date"]').value || todayISO(),
+      produced: Number(b.querySelector('[data-f="produced"]').value)||0,
+      sales: qty > 0 ? [{ qty: qty, price: Number(b.querySelector('[data-f="price"]').value)||0, client: client, received: b.querySelector('[data-f="received"]').value === 'true' }] : [],
+      author: cfg.author || null
+    });
+  });
+  state.entries = state.entries.concat(rows);
+  ensureClients(clientNames)
+    .then(function(){ return sbWrite('POST','entries', rows); })
+    .then(function(){ state.reviewEntries = null; state.scanMsg = rows.length + ' registro(s) importado(s).'; state.scanErr = false; render(); })
+    .catch(function(err){ state.loadError = 'Erro ao importar: ' + err.message; render(); });
+}
+function toggleReceived(entryId, idx){
+  var e = null; for (var i=0;i<state.entries.length;i++) if (state.entries[i].id === entryId) e = state.entries[i];
+  if (!e || !e.sales || !e.sales[idx]) return;
+  e.sales[idx].received = !e.sales[idx].received;
+  sbWrite('PATCH','entries?id=eq.' + entryId, { sales: e.sales }).catch(function(err){ state.loadError = 'Erro: ' + err.message; });
+  render();
+}
+
+// ============ SCAN / COUNT / VOICE ============
+function handleScanEntries(file){
+  if (!file) return;
+  var c = cultureById(state.culture);
+  state.scanning = true; state.scanMsg=''; state.scanErr=false; render();
+  fileToBase64(file).then(function(b64){
+    return aiCall([{ type:'image', source:{ type:'base64', media_type: file.type||'image/jpeg', data: b64 } }, { type:'text', text: scanPromptEntries(c?c.name:'verdura') }]);
+  }).then(afterEntriesParse).catch(scanFail).finally(function(){ state.scanning = false; render(); });
+}
+function parseNatural(){
+  var ta = document.getElementById('in-natural');
+  if (!ta || !ta.value.trim()) return;
+  var c = cultureById(state.culture);
+  var txt = ta.value.trim();
+  state.scanning = true; state.scanMsg=''; state.scanErr=false; render();
+  aiCall([{ type:'text', text: scanPromptEntries(c?c.name:'verdura') + '\n\nTexto: "' + txt + '"' }])
+    .then(afterEntriesParse).catch(scanFail).finally(function(){ state.scanning = false; render(); });
+}
+function afterEntriesParse(parsed){
+  var arr = Array.isArray(parsed) ? parsed : [parsed];
+  var out = [];
+  arr.forEach(function(it){
+    var dt = (it.date && /^\d{4}-\d{2}-\d{2}$/.test(it.date)) ? it.date : todayISO();
+    var sales = Array.isArray(it.sales) && it.sales.length ? it.sales : [{}];
+    sales.forEach(function(s, i){
+      out.push({ id: uid(), date: dt, produced: i===0 ? (it.produced!=null?it.produced:'') : '', qty: s.qty!=null?s.qty:'', price: s.price!=null?s.price:'', client: s.client||'', received: s.received===true });
+    });
+  });
+  state.reviewEntries = out;
+  state.scanMsg = 'Entendi ' + out.length + ' registro(s) — confira antes de importar.';
+  state.scanErr = false;
+}
+function scanFail(err){
+  state.scanMsg = 'Não consegui ler. Detalhe: ' + (err && err.message ? err.message : 'erro desconhecido');
+  state.scanErr = true;
+}
+function handleCount(file){
+  if (!file) return;
+  var bar = document.getElementById('count-bar');
+  if (bar) bar.innerHTML = '<div class="scan-msg ok" style="margin-bottom:0;">Contando…</div>';
+  fileToBase64(file).then(function(b64){
+    return aiCall([{ type:'image', source:{ type:'base64', media_type: file.type||'image/jpeg', data: b64 } }, { type:'text', text: COUNT_PROMPT }]);
+  }).then(function(p){
+    var el = document.getElementById('in-produced'); if (el) el.value = Number(p.count)||0;
+    var ct = p.certeza==='alta'?'boa certeza':(p.certeza==='baixa'?'certeza baixa — confira':'vale conferir');
+    if (bar) bar.innerHTML = '<div class="scan-msg ok" style="margin-bottom:0;">Contei ' + (Number(p.count)||0) + ' caixa(s) (' + ct + ').</div>';
+  }).catch(function(err){
+    if (bar) bar.innerHTML = '<div class="scan-msg err" style="margin-bottom:0;">Não consegui contar. ' + escapeHtml(err.message||'') + '</div>';
+  });
+}
+
+// ============ PAINEL ============
+function vPainel(){
+  var isAll = state.culture === 'all';
+  var ents = isAll ? state.entries : state.entries.filter(function(e){ return e.culture_id === state.culture; });
+  var exps = isAll ? state.expenses : state.expenses.filter(function(x){ return x.culture_id === state.culture || (!x.culture_id && !isAll ? false : !x.culture_id); });
+  if (!isAll) exps = state.expenses.filter(function(x){ return x.culture_id === state.culture; });
+  var totals = { produced:0, sold:0, revenue:0 };
+  ents.forEach(function(e){ var t = entryTotals(e); totals.produced += Number(e.produced)||0; totals.sold += t.sold; totals.revenue += t.revenue; });
+  var totalExp = exps.reduce(function(a,x){ return a + (Number(x.amount)||0); }, 0);
+  if (isAll) totalExp = state.expenses.reduce(function(a,x){ return a + (Number(x.amount)||0); }, 0);
+  var pending = 0;
+  ents.forEach(function(e){ (e.sales||[]).forEach(function(s){ if (!s.received) pending += (Number(s.qty)||0)*(Number(s.price)||0); }); });
+  var profit = totals.revenue - totalExp;
+  var pc = profit>0?'var(--accent-dark)':(profit<0?'var(--danger)':'var(--ink)');
+  var pl = profit>0?'Está dando lucro':(profit<0?'Está no prejuízo':'Empatado');
+  // receivables by client
+  var byClient = {};
+  ents.forEach(function(e){ (e.sales||[]).forEach(function(s){ if (!s.received){ var k = s.client||'(sem cliente)'; byClient[k] = (byClient[k]||0) + (Number(s.qty)||0)*(Number(s.price)||0); } }); });
+  var recvHtml = Object.keys(byClient).length === 0 ? '<p class="empty">Ninguém devendo. Tudo recebido!</p>' :
+    Object.keys(byClient).sort().map(function(k){ return '<div class="row-between" style="margin-bottom:5px;"><span>' + escapeHtml(k) + '</span><b class="mono" style="color:var(--danger);">' + formatBRL(byClient[k]) + '</b></div>'; }).join('');
+  // per-culture table for "all"
+  var perCulture = '';
+  if (isAll){
+    perCulture = '<h3 class="section-title">Por cultura</h3>' + state.cultures.map(function(c){
+      var ce = state.entries.filter(function(e){ return e.culture_id === c.id; });
+      var rev = 0; ce.forEach(function(e){ rev += entryTotals(e).revenue; });
+      var ex = state.expenses.filter(function(x){ return x.culture_id === c.id; }).reduce(function(a,x){ return a+(Number(x.amount)||0); },0);
+      var pr = rev - ex;
+      return '<div class="card" style="margin-bottom:8px;"><div class="row-between" style="margin-bottom:4px;"><b>' + escapeHtml(c.name) + '</b><b class="mono" style="color:' + (pr>0?'var(--accent-dark)':pr<0?'var(--danger)':'var(--ink)') + ';">' + formatBRL(pr) + '</b></div><div class="meta">Receita ' + formatBRL(rev) + ' · Despesas ' + formatBRL(ex) + '</div></div>';
+    }).join('') + '<p class="meta" style="margin-top:4px;">Despesas gerais (sem cultura) entram só no total geral.</p>';
+  }
+  // grouped chart
+  var map = {}; var keys = [];
+  ents.forEach(function(e){ var k = groupKey(e.date, state.granularity); if (!map[k]){ map[k]=0; keys.push(k); } map[k] += entryTotals(e).revenue; });
+  keys.sort();
+  var maxR = Math.max.apply(null,[1].concat(keys.map(function(k){ return map[k]; })));
+  var chart = keys.length===0 ? '<p class="empty">Sem dados ainda.</p>' :
+    '<div style="display:flex;align-items:flex-end;gap:8px;height:170px;overflow-x:auto;">' + keys.map(function(k){
+      var h = Math.max(4,(map[k]/maxR)*120);
+      return '<div style="display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:34px;height:100%;"><div style="font-size:9px;color:var(--ink-soft);white-space:nowrap;">' + formatBRL(map[k]) + '</div><div style="width:20px;height:' + h + 'px;background:var(--accent);border-radius:4px 4px 0 0;"></div><div style="font-size:10px;color:var(--ink-soft);margin-top:5px;white-space:nowrap;">' + groupLabel(k,state.granularity) + '</div></div>';
+    }).join('') + '</div>';
+  return cultureChips(true) +
+    '<div class="card" style="margin-bottom:12px;border-left:4px solid ' + pc + ';"><h2>Lucro' + (isAll?' (geral)':' — ' + escapeHtml(cultureName(state.culture))) + '</h2>' +
+      '<div class="mono" style="font-size:23px;font-weight:700;color:' + pc + ';margin-top:6px;">' + formatBRL(profit) + '</div>' +
+      '<div class="meta" style="margin-top:5px;">' + pl + ' · Receita ' + formatBRL(totals.revenue) + ' − Despesas ' + formatBRL(totalExp) + '</div></div>' +
+    '<div class="summary-grid">' +
+      '<div class="card"><div class="summary-label">Produzidas</div><div class="summary-value">' + totals.produced + '</div></div>' +
+      '<div class="card"><div class="summary-label">Vendidas</div><div class="summary-value">' + totals.sold + '</div></div>' +
+      '<div class="card"><div class="summary-label">Receita</div><div class="summary-value" style="font-size:15px;">' + formatBRL(totals.revenue) + '</div></div>' +
+      '<div class="card"><div class="summary-label">A receber</div><div class="summary-value" style="font-size:15px;color:' + (pending>0?'var(--danger)':'var(--ink)') + ';">' + formatBRL(pending) + '</div></div>' +
+    '</div>' +
+    '<div class="card" style="margin-bottom:12px;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><h2>Receita no tempo</h2><select id="sel-gran" style="width:auto;"><option value="day"' + (state.granularity==='day'?' selected':'') + '>Dia</option><option value="week"' + (state.granularity==='week'?' selected':'') + '>Semana</option><option value="month"' + (state.granularity==='month'?' selected':'') + '>Mês</option><option value="year"' + (state.granularity==='year'?' selected':'') + '>Ano</option></select></div>' + chart + '</div>' +
+    '<div class="card" style="margin-bottom:12px;"><h2>Quem está devendo</h2><div style="margin-top:9px;">' + recvHtml + '</div></div>' +
+    perCulture;
+}
+
+// ============ DESPESAS ============
+function vDespesas(){
+  var isAll = state.culture === 'all';
+  var exps = state.expenses.filter(function(x){ return isAll || x.culture_id === state.culture || (!x.culture_id && isAll); });
+  if (!isAll) exps = state.expenses.filter(function(x){ return x.culture_id === state.culture; });
+  else exps = state.expenses;
+  var total = exps.reduce(function(a,x){ return a+(Number(x.amount)||0); },0);
+  var sorted = exps.slice().sort(function(a,b){ return String(b.date).localeCompare(String(a.date)); });
+  var catOpts = EXPENSE_CATEGORIES.map(function(c){ return '<option value="' + c + '">' + c + '</option>'; }).join('');
+  var cultOpts = '<option value="">Geral da chácara</option>' + state.cultures.map(function(c){ return '<option value="' + c.id + '"' + (state.culture===c.id?' selected':'') + '>' + escapeHtml(c.name) + '</option>'; }).join('');
+  var list = sorted.length===0 ? '<p class="empty">Nenhuma despesa ainda.</p>' : sorted.map(function(x){
+    return '<div class="card x-card" data-xid="' + x.id + '" style="margin-bottom:8px;"><div style="display:flex;justify-content:space-between;align-items:flex-start;"><div>' +
+      '<span class="mono strong">' + formatDateBR(x.date) + '</span> <span class="meta">· ' + escapeHtml(x.culture_id ? cultureName(x.culture_id) : 'Geral') + '</span>' +
+      '<div class="meta" style="margin-top:2px;">' + escapeHtml(x.category) + (x.note?' — '+escapeHtml(x.note):'') + (x.author?' · '+escapeHtml(x.author):'') + '</div>' +
+      '<div class="mono" style="color:var(--danger);margin-top:4px;">− ' + formatBRL(x.amount) + '</div>' +
+      '</div><div class="x-act"><button class="btn-icon" data-action="del-expense" data-id="' + x.id + '">' + IC.trash + '</button></div></div></div>';
+  }).join('');
+  return cultureChips(true) +
+    '<div class="card" style="margin-bottom:12px;"><h2>Total de despesas' + (isAll?'':' — '+escapeHtml(cultureName(state.culture))) + '</h2><div class="mono" style="font-size:21px;font-weight:700;color:var(--danger);margin-top:6px;">' + formatBRL(total) + '</div></div>' +
+    '<div class="card" style="margin-bottom:14px;"><h2 style="margin-bottom:10px;">Registrar despesa</h2>' +
+      '<div class="field"><label>Data</label><input type="date" id="x-date" value="' + todayISO() + '"></div>' +
+      '<div class="field"><label>Cultura</label><select id="x-culture">' + cultOpts + '</select></div>' +
+      '<div class="field"><label>Categoria</label><select id="x-cat">' + catOpts + '</select></div>' +
+      '<div class="field"><label>Valor</label><input type="number" min="0" step="0.01" inputmode="decimal" id="x-amount" placeholder="R$ 0,00"></div>' +
+      '<div class="field"><label>Observação (opcional)</label><input type="text" id="x-note" placeholder="Ex: conta de luz de junho"></div>' +
+      '<button class="btn-primary" data-action="save-expense">Salvar despesa</button></div>' +
+    '<h3 class="section-title">Despesas registradas</h3>' + list;
+}
+function saveExpense(){
+  var amount = document.getElementById('x-amount').value;
+  if (!amount || Number(amount) <= 0) { alert('Preencha o valor.'); return; }
+  var row = { id: uid(), culture_id: document.getElementById('x-culture').value || null, date: document.getElementById('x-date').value || todayISO(), category: document.getElementById('x-cat').value, amount: Number(amount), note: (document.getElementById('x-note').value||'').trim(), author: cfg.author || null };
+  state.expenses.push(row);
+  sbWrite('POST','expenses', row).then(function(){ render(); }).catch(function(err){ state.loadError='Erro: '+err.message; render(); });
+}
+
+// ============ ACERTOS ============
+function vAcertos(){
+  if (state.reviewSettlements) return vReviewSettlements();
+  if (!state.cultures.length) return '<p class="empty">Configure o sistema em Ajustes primeiro.</p>';
+  if (state.culture === 'all') state.culture = state.cultures[0].id;
+  var c = cultureById(state.culture) || state.cultures[0];
+  var pctA = Number(c.pct_arnaldo)||0, pctG = Number(c.pct_gustavo)||0;
+  var rev = 0;
+  state.entries.filter(function(e){ return e.culture_id === c.id; }).forEach(function(e){ rev += entryTotals(e).revenue; });
+  var setts = state.settlements.filter(function(s){ return s.culture_id === c.id; });
+  var paid = setts.reduce(function(a,s){ return a+(Number(s.amount)||0); },0);
+  var owed = rev * pctA / 100;
+  var bal = owed - paid;
+  var pct = owed>0 ? Math.min(100,Math.max(0,(paid/owed)*100)) : 0;
+  var list = setts.slice().sort(function(a,b){ return String(b.date).localeCompare(String(a.date)); }).map(function(s){
+    return '<div class="card st-card" data-sid="' + s.id + '" style="margin-bottom:8px;"><div style="display:flex;justify-content:space-between;"><div>' +
+      '<span class="mono strong">' + formatDateBR(s.date) + '</span>' + (s.author?' <span class="meta">· '+escapeHtml(s.author)+'</span>':'') +
+      '<div class="mono" style="margin-top:4px;">' + formatBRL(s.amount) + '</div>' + (s.note?'<div class="meta">'+escapeHtml(s.note)+'</div>':'') +
+      '</div><div class="st-act"><button class="btn-icon" data-action="del-settlement" data-id="' + s.id + '">' + IC.trash + '</button></div></div></div>';
+  }).join('') || '<p class="empty">Nenhum repasse ainda.</p>';
+  return cultureChips(false) +
+    '<div class="card" style="margin-bottom:12px;"><h2>Repasse — ' + escapeHtml(c.name) + ' (' + pctA + '/' + pctG + ')</h2>' +
+      '<div class="row-between" style="margin-top:10px;"><span style="color:var(--gold);">Devido ao dono (' + pctA + '%)</span><b class="mono">' + formatBRL(owed) + '</b></div>' +
+      '<div class="row-between"><span class="meta">Já repassado</span><b class="mono">' + formatBRL(paid) + '</b></div>' +
+      '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%"></div></div>' +
+      '<div class="row-between" style="border-top:1px solid var(--paper-line);padding-top:6px;"><b>' + (bal>=0?'Falta repassar':'Repassado a mais') + '</b><b class="mono" style="color:' + (bal>0?'var(--danger)':'var(--accent-dark)') + ';">' + formatBRL(Math.abs(bal)) + '</b></div>' +
+      '<div class="meta" style="margin-top:8px;">Parte do vendedor (' + pctG + '%): ' + formatBRL(rev*pctG/100) + '</div></div>' +
+    '<div class="card" style="margin-bottom:14px;"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;"><h2>Registrar repasse</h2>' +
+      '<button class="btn-scan" data-action="scan-settlements"' + (state.scanning?' disabled':'') + '>' + (state.scanning ? IC.spin+' Lendo…' : IC.cam+' Escanear anotação') + '</button>' +
+      '<input type="file" id="f-scan-set" accept="image/*" style="display:none"></div>' +
+      (state.scanMsg ? '<div class="scan-msg ' + (state.scanErr?'err':'ok') + '">' + escapeHtml(state.scanMsg) + '</div>' : '') +
+      '<div class="field"><label>Data</label><input type="date" id="st-date" value="' + todayISO() + '"></div>' +
+      '<div class="field"><label>Valor repassado</label><input type="number" min="0" step="0.01" inputmode="decimal" id="st-amount" placeholder="R$ 0,00"></div>' +
+      '<div class="field"><label>Observação (opcional)</label><input type="text" id="st-note"></div>' +
+      '<button class="btn-primary" data-action="save-settlement">Salvar repasse</button>' +
+      '<div class="field" style="margin-top:14px;padding-top:12px;border-top:1px dashed var(--paper-line);"><label>Ou fale/descreva o repasse</label>' +
+      '<textarea id="st-natural" rows="2" placeholder="Ex: Passei 500 reais ontem"></textarea>' +
+      '<button class="btn-scan" data-action="parse-natural-set" style="margin-top:7px;"' + (state.scanning?' disabled':'') + '>' + (state.scanning?IC.spin+' Interpretando…':'Interpretar texto') + '</button></div></div>' +
+    '<h3 class="section-title">Repasses feitos</h3>' + list;
+}
+function vReviewSettlements(){
+  var rows = (state.reviewSettlements||[]).map(function(it){
+    return '<div class="card rv-item" data-rid="' + it.id + '" style="margin-bottom:9px;">' +
+      '<div class="review-grid"><div class="field"><label>Data</label><input type="date" data-f="date" value="' + it.date + '"></div><div class="field"><label>Valor</label><input type="number" min="0" step="0.01" data-f="amount" value="' + it.amount + '"></div></div>' +
+      '<div class="field"><label>Observação</label><input type="text" data-f="note" value="' + escAttr(it.note||'') + '"></div>' +
+      '<button class="btn-remove-review" data-action="rm-review" data-rid="' + it.id + '">' + IC.x + ' Remover este</button></div>';
+  }).join('');
+  return '<div class="card" style="margin-bottom:12px;"><h2>Conferir repasses</h2><p class="meta" style="margin-top:5px;">' + escapeHtml(state.scanMsg||'') + '</p></div>' +
+    (rows || '<p class="empty">Nada pra importar.</p>') +
+    '<div style="display:flex;gap:9px;margin-top:6px;"><button class="btn-secondary" data-action="cancel-review" style="flex:1;">Cancelar</button><button class="btn-primary" data-action="import-settlements" style="flex:2;">Importar tudo</button></div>';
+}
+function saveSettlement(){
+  var amount = document.getElementById('st-amount').value;
+  if (!amount || Number(amount) <= 0) { alert('Preencha o valor.'); return; }
+  var row = { id: uid(), culture_id: state.culture, date: document.getElementById('st-date').value || todayISO(), amount: Number(amount), note: (document.getElementById('st-note').value||'').trim(), author: cfg.author || null };
+  state.settlements.push(row);
+  sbWrite('POST','settlements', row).then(function(){ state.scanMsg=''; render(); }).catch(function(err){ state.loadError='Erro: '+err.message; render(); });
+}
+function handleScanSettlements(file){
+  if (!file) return;
+  var c = cultureById(state.culture);
+  state.scanning = true; state.scanMsg=''; state.scanErr=false; render();
+  fileToBase64(file).then(function(b64){
+    return aiCall([{ type:'image', source:{ type:'base64', media_type: file.type||'image/jpeg', data: b64 } }, { type:'text', text: scanPromptSettlements(c?c.name:'verdura') }]);
+  }).then(afterSettlementsParse).catch(scanFail).finally(function(){ state.scanning=false; render(); });
+}
+function parseNaturalSet(){
+  var ta = document.getElementById('st-natural');
+  if (!ta || !ta.value.trim()) return;
+  var c = cultureById(state.culture);
+  state.scanning = true; state.scanMsg=''; state.scanErr=false; render();
+  aiCall([{ type:'text', text: scanPromptSettlements(c?c.name:'verdura') + '\n\nTexto: "' + ta.value.trim() + '"' }])
+    .then(afterSettlementsParse).catch(scanFail).finally(function(){ state.scanning=false; render(); });
+}
+function afterSettlementsParse(parsed){
+  var arr = Array.isArray(parsed) ? parsed : [parsed];
+  state.reviewSettlements = arr.map(function(it){
+    return { id: uid(), date: (it.date && /^\d{4}-\d{2}-\d{2}$/.test(it.date)) ? it.date : todayISO(), amount: it.amount!=null?it.amount:'', note: it.note||'' };
+  });
+  state.scanMsg = 'Entendi ' + state.reviewSettlements.length + ' repasse(s) — confira antes de importar.';
+  state.scanErr = false;
+}
+function importSettlements(){
+  var rows = [];
+  document.querySelectorAll('.rv-item').forEach(function(b){
+    var amount = Number(b.querySelector('[data-f="amount"]').value)||0;
+    if (amount > 0) rows.push({ id: uid(), culture_id: state.culture, date: b.querySelector('[data-f="date"]').value || todayISO(), amount: amount, note: (b.querySelector('[data-f="note"]').value||'').trim(), author: cfg.author || null });
+  });
+  state.settlements = state.settlements.concat(rows);
+  sbWrite('POST','settlements', rows).then(function(){ state.reviewSettlements = null; state.scanMsg = rows.length + ' repasse(s) importado(s).'; state.scanErr=false; render(); })
+    .catch(function(err){ state.loadError='Erro: '+err.message; render(); });
+}
+
+// ============ AJUSTES ============
+var SETUP_SQL = [
+'create table if not exists cultures (id text primary key, name text not null, pct_arnaldo numeric default 60, pct_gustavo numeric default 40, active boolean default true);',
+'create table if not exists entries (id text primary key, culture_id text, date date, produced numeric, sales jsonb default \'[]\', author text, created_at timestamptz default now());',
+'create table if not exists expenses (id text primary key, culture_id text, date date, category text, amount numeric, note text, author text, created_at timestamptz default now());',
+'create table if not exists settlements (id text primary key, culture_id text, date date, amount numeric, note text, author text, created_at timestamptz default now());',
+'create table if not exists clients (id text primary key, name text not null);',
+'alter table cultures enable row level security;',
+'alter table entries enable row level security;',
+'alter table expenses enable row level security;',
+'alter table settlements enable row level security;',
+'alter table clients enable row level security;',
+'create policy "acesso total" on cultures for all using (true) with check (true);',
+'create policy "acesso total" on entries for all using (true) with check (true);',
+'create policy "acesso total" on expenses for all using (true) with check (true);',
+'create policy "acesso total" on settlements for all using (true) with check (true);',
+'create policy "acesso total" on clients for all using (true) with check (true);'
+].join('\n');
+function vAjustes(){
+  var cultRows = state.cultures.map(function(c){
+    return '<div class="card cult-row" data-cid="' + c.id + '" style="margin-bottom:8px;"><div class="review-grid" style="grid-template-columns:2fr 1fr 1fr;">' +
+      '<div class="field" style="margin-bottom:6px;"><label>Cultura</label><input type="text" data-f="name" value="' + escAttr(c.name) + '"></div>' +
+      '<div class="field" style="margin-bottom:6px;"><label>% Dono</label><input type="number" min="0" max="100" data-f="pa" value="' + (Number(c.pct_arnaldo)||0) + '"></div>' +
+      '<div class="field" style="margin-bottom:6px;"><label>% Vendedor</label><input type="number" min="0" max="100" data-f="pg" value="' + (Number(c.pct_gustavo)||0) + '"></div></div>' +
+      '<button class="btn-secondary" data-action="save-culture" data-id="' + c.id + '" style="font-size:12.5px;padding:7px 10px;">Salvar</button></div>';
+  }).join('');
+  return '<div class="card" style="margin-bottom:14px;"><h2>Configuração do sistema</h2>' +
+    (state.ajustesMsg ? '<div class="scan-msg ok" style="margin-top:8px;">' + escapeHtml(state.ajustesMsg) + '</div>' : '') +
+    '<div class="field" style="margin-top:10px;"><label>Seu nome (aparece nos registros)</label><input type="text" id="cfg-author" value="' + escAttr(cfg.author) + '" placeholder="Ex: Arnaldo, Gustavo…"></div>' +
+    '<div class="field"><label>Supabase — Project URL</label><input type="text" id="cfg-su" value="' + escAttr(cfg.su) + '" placeholder="https://xxxx.supabase.co"></div>' +
+    '<div class="field"><label>Supabase — chave anon (public)</label><input type="text" id="cfg-sk" value="' + escAttr(cfg.sk) + '" placeholder="eyJ…"></div>' +
+    '<div class="field"><label>Anthropic — chave de API (pra fotos e voz)</label><input type="text" id="cfg-ak" value="' + escAttr(cfg.ak) + '" placeholder="sk-ant-…"></div>' +
+    '<button class="btn-primary" data-action="save-config">Salvar e conectar</button>' +
+    '<div style="display:flex;gap:8px;margin-top:9px;"><button class="btn-secondary" data-action="copy-sql" style="flex:1;">Copiar SQL (1ª vez)</button><button class="btn-secondary" data-action="copy-share" style="flex:1;">Copiar link p/ Gustavo</button></div>' +
+    '<p class="meta" style="margin-top:9px;">1ª vez: no Supabase, abra "SQL Editor", cole o SQL copiado e clique Run. O "link p/ Gustavo" já leva a configuração junto — ele abre e está pronto.</p></div>' +
+    '<h3 class="section-title">Culturas e divisão do lucro</h3>' + cultRows +
+    '<div class="card" style="margin-top:8px;"><h2 style="margin-bottom:9px;">Nova cultura</h2><div class="review-grid" style="grid-template-columns:2fr 1fr 1fr;">' +
+    '<div class="field"><label>Nome</label><input type="text" id="nc-name" placeholder="Ex: Alface"></div>' +
+    '<div class="field"><label>% Dono</label><input type="number" id="nc-pa" value="60"></div>' +
+    '<div class="field"><label>% Vendedor</label><input type="number" id="nc-pg" value="40"></div></div>' +
+    '<button class="btn-primary" data-action="add-culture">Adicionar cultura</button></div>';
+}
+function saveConfig(){
+  cfg.author = (document.getElementById('cfg-author').value||'').trim();
+  cfg.su = (document.getElementById('cfg-su').value||'').trim();
+  cfg.sk = (document.getElementById('cfg-sk').value||'').trim();
+  cfg.ak = (document.getElementById('cfg-ak').value||'').trim();
+  saveCfg();
+  state.ajustesMsg = 'Salvo. Conectando…';
+  render();
+  loadAll().then(function(){
+    if (!state.loadError){ state.ajustesMsg = 'Conectado com sucesso!'; state.view = 'registrar'; render(); }
+  });
+}
+function copySql(){
+  navigator.clipboard.writeText(SETUP_SQL).then(function(){ state.ajustesMsg = 'SQL copiado! Cole no SQL Editor do Supabase e clique Run.'; render(); })
+    .catch(function(){ prompt('Copie o SQL abaixo:', SETUP_SQL); });
+}
+function copyShare(){
+  var payload = btoa(JSON.stringify({ su: cfg.su, sk: cfg.sk, ak: cfg.ak }));
+  var link = location.origin !== 'null' && location.protocol.indexOf('http') === 0 ? (location.origin + location.pathname + '#cfg=' + payload) : ('#cfg=' + payload);
+  navigator.clipboard.writeText(link).then(function(){ state.ajustesMsg = 'Link copiado! Manda pro Gustavo pelo WhatsApp.'; render(); })
+    .catch(function(){ prompt('Copie o link abaixo:', link); });
+}
+function saveCulture(id){
+  var row = document.querySelector('.cult-row[data-cid="' + id + '"]');
+  var upd = { name: (row.querySelector('[data-f="name"]').value||'').trim(), pct_arnaldo: Number(row.querySelector('[data-f="pa"]').value)||0, pct_gustavo: Number(row.querySelector('[data-f="pg"]').value)||0 };
+  var c = cultureById(id); if (c) Object.assign(c, upd);
+  sbWrite('PATCH','cultures?id=eq.' + id, upd).then(function(){ state.ajustesMsg = 'Cultura atualizada.'; render(); }).catch(function(err){ state.loadError='Erro: '+err.message; render(); });
+}
+function addCulture(){
+  var name = (document.getElementById('nc-name').value||'').trim();
+  if (!name) { alert('Dê um nome pra cultura.'); return; }
+  var row = { id: uid(), name: name, pct_arnaldo: Number(document.getElementById('nc-pa').value)||0, pct_gustavo: Number(document.getElementById('nc-pg').value)||0, active: true };
+  state.cultures.push(row);
+  sbWrite('POST','cultures', row).then(function(){ state.ajustesMsg = 'Cultura adicionada.'; render(); }).catch(function(err){ state.loadError='Erro: '+err.message; render(); });
+}
+
+// ============ DELETE with confirm ============
+function askDel(cardSel, actSel, id, confirmAction){
+  var el = document.querySelector(cardSel + ' ' + actSel);
+  if (el) el.innerHTML = '<button class="btn-icon-confirm" data-action="' + confirmAction + '" data-id="' + id + '">' + IC.check + '</button> <button class="btn-icon-cancel" data-action="cancel-del">' + IC.x + '</button>';
+}
+function doDelete(table, id, arrName){
+  state[arrName] = state[arrName].filter(function(r){ return r.id !== id; });
+  sbWrite('DELETE', table + '?id=eq.' + id).then(function(){ render(); }).catch(function(err){ state.loadError='Erro: '+err.message; render(); });
+}
+
+// ============ EVENTS ============
+document.addEventListener('click', function(e){
+  var btn = e.target.closest('[data-action]');
+  if (!btn) return;
+  var a = btn.getAttribute('data-action');
+  if (a === 'view'){ state.view = btn.getAttribute('data-view'); state.scanMsg=''; state.scanErr=false; state.reviewEntries=null; state.reviewSettlements=null; state.ajustesMsg=''; render(); }
+  else if (a === 'culture'){ state.culture = btn.getAttribute('data-id'); state.scanMsg=''; render(); }
+  else if (a === 'add-sale'){ var w = document.createElement('div'); w.innerHTML = saleGroupHTML(uid()); document.getElementById('sales-rows').appendChild(w.firstElementChild); }
+  else if (a === 'rm-sale'){ var g = document.querySelector('.sale-group[data-row-id="' + btn.getAttribute('data-row-id') + '"]'); var cont = document.getElementById('sales-rows'); if (g && cont.children.length > 1) g.remove(); updatePreview(); }
+  else if (a === 'save-entry') saveEntry();
+  else if (a === 'toggle-received') toggleReceived(btn.getAttribute('data-entry'), Number(btn.getAttribute('data-idx')));
+  else if (a === 'scan-entries') document.getElementById('f-scan-entries').click();
+  else if (a === 'count-boxes') document.getElementById('f-count').click();
+  else if (a === 'parse-natural') parseNatural();
+  else if (a === 'rm-review'){ var rv = document.querySelector('.rv-item[data-rid="' + btn.getAttribute('data-rid') + '"]'); if (rv) rv.remove(); }
+  else if (a === 'cancel-review'){ state.reviewEntries = null; state.reviewSettlements = null; state.scanMsg=''; render(); }
+  else if (a === 'import-entries') importEntries();
+  else if (a === 'save-expense') saveExpense();
+  else if (a === 'save-settlement') saveSettlement();
+  else if (a === 'scan-settlements') document.getElementById('f-scan-set').click();
+  else if (a === 'parse-natural-set') parseNaturalSet();
+  else if (a === 'import-settlements') importSettlements();
+  else if (a === 'save-config') saveConfig();
+  else if (a === 'copy-sql') copySql();
+  else if (a === 'copy-share') copyShare();
+  else if (a === 'save-culture') saveCulture(btn.getAttribute('data-id'));
+  else if (a === 'add-culture') addCulture();
+  else if (a === 'del-entry') askDel('.e-card[data-eid="' + btn.getAttribute('data-id') + '"]', '.e-act', btn.getAttribute('data-id'), 'confirm-del-entry');
+  else if (a === 'confirm-del-entry') doDelete('entries', btn.getAttribute('data-id'), 'entries');
+  else if (a === 'del-expense') askDel('.x-card[data-xid="' + btn.getAttribute('data-id') + '"]', '.x-act', btn.getAttribute('data-id'), 'confirm-del-expense');
+  else if (a === 'confirm-del-expense') doDelete('expenses', btn.getAttribute('data-id'), 'expenses');
+  else if (a === 'del-settlement') askDel('.st-card[data-sid="' + btn.getAttribute('data-id') + '"]', '.st-act', btn.getAttribute('data-id'), 'confirm-del-settlement');
+  else if (a === 'confirm-del-settlement') doDelete('settlements', btn.getAttribute('data-id'), 'settlements');
+  else if (a === 'cancel-del') render();
+});
+document.addEventListener('input', function(e){
+  if (e.target.matches && e.target.matches('.s-qty, .s-price')) updatePreview();
+});
+document.addEventListener('change', function(e){
+  if (e.target.id === 'f-scan-entries'){ var f = e.target.files[0]; e.target.value=''; handleScanEntries(f); }
+  else if (e.target.id === 'f-count'){ var f2 = e.target.files[0]; e.target.value=''; handleCount(f2); }
+  else if (e.target.id === 'f-scan-set'){ var f3 = e.target.files[0]; e.target.value=''; handleScanSettlements(f3); }
+  else if (e.target.id === 'sel-gran'){ state.granularity = e.target.value; renderMain(); }
+});
+
+// ============ BOOT ============
+flushQueue().then(loadAll);
+</script>
+</body>
+</html>
